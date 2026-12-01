@@ -1,5 +1,6 @@
 package com.Distro.sys.enums;
 
 public enum ExceptionsMessages {
-    Unauthorized
+    Unauthorized,
+    UserNotFound
 }

@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 
 import com.Distro.sys.models.UserModel;
 import com.Distro.sys.projections.JwtPayloadProjection;
+import com.Distro.sys.projections.LoginProjection;
 
 public interface UserRepo extends JpaRepository<UserModel, UUID> {
 
@@ -18,4 +19,6 @@ public interface UserRepo extends JpaRepository<UserModel, UUID> {
             WHERE u.username = :userName
             """)
     Optional<JwtPayloadProjection> findByUserName(@Param("userName") String userName);
+
+    Optional<LoginProjection> findByEmail(String email);
 }
