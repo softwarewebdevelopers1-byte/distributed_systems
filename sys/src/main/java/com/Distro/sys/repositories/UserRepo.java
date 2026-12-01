@@ -21,4 +21,6 @@ public interface UserRepo extends JpaRepository<UserModel, UUID> {
     Optional<JwtPayloadProjection> findByUserName(@Param("userName") String userName);
 
     Optional<LoginProjection> findByEmail(String email);
+
+    boolean existsByEmail(String email);
 }
