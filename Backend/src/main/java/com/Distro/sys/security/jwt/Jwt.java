@@ -27,11 +27,11 @@ public class Jwt {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    public String GenerateJwtAccessToken(JwtPayloadProjection jwtPayloadProjection) {
+    public String GenerateJwtAccessToken(String email) {
         return Jwts
                 .builder()
                 .signWith(GenerateKey())
-                .subject(jwtPayloadProjection.userName())
+                .subject(email)
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
                 .compact();
@@ -46,7 +46,8 @@ public class Jwt {
     private boolean IsUserNameCorrect(String Token, JwtPayloadProjection jwtPayloadProjection) {
         return ExtractClaims(Token)
                 .getSubject()
-                .equals(jwtPayloadProjection.userName());
+                .equals(jwtPayloadProjection.email());
+
     }
 
     public String GetUserName(String Token) {

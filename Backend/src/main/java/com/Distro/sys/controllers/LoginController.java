@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.Distro.sys.DTO.LoginReq;
 import com.Distro.sys.services.LoginService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/login-user")
 public class LoginController {
@@ -20,7 +22,7 @@ public class LoginController {
     }
 
     @PostMapping
-    public ResponseEntity<?> LoginUser(@RequestBody LoginReq loginReq) {
+    public ResponseEntity<?> LoginUser(@Valid @RequestBody LoginReq loginReq) {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(loginService.LoginUser(loginReq.getEmail(), loginReq.getPassword()));
     }

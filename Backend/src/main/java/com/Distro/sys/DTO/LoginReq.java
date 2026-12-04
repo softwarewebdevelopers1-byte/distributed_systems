@@ -1,7 +1,13 @@
 package com.Distro.sys.DTO;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
 public class LoginReq {
+    @Email(message = "mulformed email format")
+    @NotBlank(message = "email is required")
     private String email;
+    @NotBlank(message = "password is required")
     private String password;
 
     public LoginReq(String password, String email) {

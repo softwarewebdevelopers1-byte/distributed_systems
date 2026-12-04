@@ -1,5 +1,6 @@
 package com.Distro.sys.services;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,12 +17,9 @@ public class SignUpService {
     private UserRepo userRepo;
     private PasswordEncoder passwordEncoder;
 
-    public SignUpService(UserRepo userRepo, PasswordEncoder passwordEncoder) {
+    public SignUpService(UserRepo userRepo, @Qualifier("PassBcrypt") PasswordEncoder passwordEncoder) {
         this.userRepo = userRepo;
         this.passwordEncoder = passwordEncoder;
-    }
-
-    public SignUpService() {
     }
 
     @Transactional
@@ -33,6 +31,7 @@ public class SignUpService {
         String hashedPassword = passwordEncoder.encode(Password);
         userModel.setEmail(email);
         userModel.setPasswordHash(hashedPassword);
+        userRepo.save(userModel);
         return new SignUpRes(SuccessMessages.USER_CREATED.toString());
 
     }

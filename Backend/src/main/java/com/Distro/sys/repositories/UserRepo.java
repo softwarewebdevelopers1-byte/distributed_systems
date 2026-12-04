@@ -14,11 +14,11 @@ import com.Distro.sys.projections.LoginProjection;
 public interface UserRepo extends JpaRepository<UserModel, UUID> {
 
     @Query("""
-            SELECT new com.Distro.sys.projections.JwtPayloadProjection(u.username)
+            SELECT new com.Distro.sys.projections.JwtPayloadProjection(u.email)
             FROM UserModel u
-            WHERE u.username = :userName
+            WHERE u.email = :userName
             """)
-    Optional<JwtPayloadProjection> findByUserName(@Param("userName") String userName);
+    Optional<JwtPayloadProjection> findByUserName(@Param("email") String email);
 
     Optional<LoginProjection> findByEmail(String email);
 

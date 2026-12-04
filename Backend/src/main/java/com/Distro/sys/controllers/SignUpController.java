@@ -22,9 +22,6 @@ public class SignUpController {
         this.signUpService = signUpService;
     }
 
-    public SignUpController() {
-    }
-
     @PostMapping
     public ResponseEntity<?> SignUpUser(@Valid @RequestBody SignUpReq signUpReq) {
         return ResponseEntity.status(HttpStatus.OK)

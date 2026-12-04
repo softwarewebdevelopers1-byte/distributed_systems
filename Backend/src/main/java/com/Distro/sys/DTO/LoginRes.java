@@ -2,11 +2,11 @@ package com.Distro.sys.DTO;
 
 public class LoginRes {
     private String email;
-    private String password;
+    private String token;
 
-    public LoginRes(String password, String email) {
+    public LoginRes(String email, String token) {
         this.email = email;
-        this.password = password;
+        this.token = token;
     }
 
     public LoginRes() {
@@ -17,8 +17,8 @@ public class LoginRes {
         this.email = email;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setToken(String token) {
+        this.token = token;
     }
 
     // getters
@@ -26,8 +26,7 @@ public class LoginRes {
         return this.email;
     }
 
-    public String getPassword() {
-        return this.password;
+    public String getToken() {
+        return this.token;
     }
-
 }

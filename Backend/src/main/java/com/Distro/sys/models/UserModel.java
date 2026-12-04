@@ -19,9 +19,6 @@ public class UserModel {
     @Column(name = "id", columnDefinition = "BINARY(16)", updatable = false, nullable = false)
     private UUID id;
 
-    @Column(name = "username", nullable = false, unique = true, length = 100)
-    private String username;
-
     @Column(name = "email", nullable = false, unique = true, length = 150)
     private String email;
 
@@ -34,8 +31,7 @@ public class UserModel {
     public UserModel() {
     }
 
-    public UserModel(String username, String email, String passwordHash) {
-        this.username = username;
+    public UserModel(String email, String passwordHash) {
         this.email = email;
         this.passwordHash = passwordHash;
     }
@@ -57,14 +53,6 @@ public class UserModel {
 
     public void setId(UUID id) {
         this.id = id;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
     }
 
     public String getEmail() {

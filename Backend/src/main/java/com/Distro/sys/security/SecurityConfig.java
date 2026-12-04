@@ -14,7 +14,7 @@ public class SecurityConfig {
         return httpSecurity
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(http -> http
-                        .requestMatchers("/login", "/signup")
+                        .requestMatchers("/login-user", "/sign-user")
                         .permitAll()
                         .anyRequest()
                         .authenticated())
