@@ -16,7 +16,7 @@ public interface UserRepo extends JpaRepository<UserModel, UUID> {
     @Query("""
             SELECT new com.Distro.sys.projections.JwtPayloadProjection(u.email)
             FROM UserModel u
-            WHERE u.email = :userName
+            WHERE u.email = :email
             """)
     Optional<JwtPayloadProjection> findByUserName(@Param("email") String email);
 

@@ -1,6 +1,7 @@
 package com.Distro.sys.security;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.List;
 
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -10,9 +11,11 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import com.Distro.sys.enums.RedisPrefixes;
 import com.Distro.sys.projections.JwtPayloadProjection;
 import com.Distro.sys.repositories.UserRepo;
 import com.Distro.sys.security.jwt.Jwt;
+import com.Distro.sys.services.redis.RedisService;
 
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
@@ -24,13 +27,16 @@ import jakarta.servlet.http.HttpServletResponse;
 public class JwtFilter extends OncePerRequestFilter {
 
     private static final String BEARER_PREFIX = "Bearer ";
+    private static final Duration CACHE_TTL = Duration.ofMinutes(15);
 
     private final Jwt jwtService;
     private final UserRepo userRepo;
+    private final RedisService redisService;
 
-    public JwtFilter(Jwt jwtService, UserRepo userRepo) {
+    public JwtFilter(Jwt jwtService, UserRepo userRepo, RedisService redisService) {
         this.jwtService = jwtService;
         this.userRepo = userRepo;
+        this.redisService = redisService;
     }
 
     @Override
@@ -53,10 +59,10 @@ public class JwtFilter extends OncePerRequestFilter {
         }
 
         try {
-            String userName = jwtService.GetUserName(rawToken);
+            String subject = jwtService.GetUserName(rawToken);
 
-            if (userName != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                JwtPayloadProjection payload = userRepo.findByUserName(userName).orElse(null);
+            if (subject != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                JwtPayloadProjection payload = loadCachedJwtData(subject);
 
                 if (payload != null && jwtService.IsTokenValid(rawToken, payload)) {
                     List<SimpleGrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_USER"));
@@ -77,6 +83,19 @@ public class JwtFilter extends OncePerRequestFilter {
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    private JwtPayloadProjection loadCachedJwtData(String subject) {
+        String cacheKey = RedisPrefixes.AUTH_TOKEN_PREFIX + subject;
+
+        return redisService.getObjectKeyValue(cacheKey, JwtPayloadProjection.class)
+                .orElseGet(() -> {
+                    JwtPayloadProjection projection = userRepo.findByUserName(subject).orElse(null);
+                    if (projection != null) {
+                        redisService.saveKeyObjectWithTtl(cacheKey, projection, CACHE_TTL);
+                    }
+                    return projection;
+                });
     }
 
     private void writeUnauthorized(HttpServletResponse response, String message) throws IOException {

@@ -22,7 +22,7 @@ public class JwtCreationTest {
 
     @Test
     public void GenerateAccessToken() {
-        System.out.println("Access Token Test " + jwt.GenerateJwtAccessToken(jwtPayloadProjection));
+        System.out.println("Access Token Test " + jwt.GenerateJwtAccessToken(jwtPayloadProjection.email()));
     }
 
 }
