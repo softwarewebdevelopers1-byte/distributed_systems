@@ -21,7 +21,7 @@ public class SecurityFilterSys {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(http -> http
-                        .requestMatchers("/login", "signup")
+                        .requestMatchers("/login", "/signup")
                         .permitAll()
                         .anyRequest()
                         .permitAll())
