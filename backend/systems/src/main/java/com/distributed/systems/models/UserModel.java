@@ -47,6 +47,9 @@ public class UserModel {
         if (createdAt == null) {
             this.createdAt = Instant.now();
         }
+        if (userRoles == null) {
+            this.userRoles = Set.of(UserRoles.USER);
+        }
     }
 
     // setters and getters

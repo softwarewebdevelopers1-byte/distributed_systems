@@ -31,7 +31,8 @@ public class LoginService {
         }
         ApiRes<String> res = new ApiRes<>();
         res.setData(email);
-        res.setStatus(HttpStatus.CREATED);
+        res.setMessage("user logged in successfully");
+        res.setStatus(HttpStatus.OK);
         res.setToken(jwtService.generateAccessToken(email, userFound.userRoles()));
         return res;
     }

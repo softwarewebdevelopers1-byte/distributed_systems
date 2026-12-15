@@ -1,5 +1,6 @@
 package com.distributed.systems.services;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -10,9 +11,11 @@ import com.distributed.systems.repositories.UserRepo;
 @Service
 public class SignUpService {
     private UserRepo userRepo;
+    private BCryptPasswordEncoder passwordEncoder;
 
-    public SignUpService(UserRepo userRepo) {
+    public SignUpService(UserRepo userRepo, BCryptPasswordEncoder bCryptPasswordEncoder) {
         this.userRepo = userRepo;
+        this.passwordEncoder = bCryptPasswordEncoder;
     }
 
     @Transactional
@@ -26,8 +29,9 @@ public class SignUpService {
 
     private UserModel toUserModel(String email, String password) {
         UserModel userModel = new UserModel();
+        String hashedPassword = passwordEncoder.encode(password);
         userModel.setEmail(email);
-        userModel.setPassword(password);
+        userModel.setPassword(hashedPassword);
         return userModel;
     }
 

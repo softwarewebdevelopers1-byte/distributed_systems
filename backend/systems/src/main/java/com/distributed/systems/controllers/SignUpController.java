@@ -26,7 +26,7 @@ public class SignUpController {
     public ResponseEntity<?> signUpUser(@Valid @RequestBody SignUpUserDto signUpUserDto) {
         signUpService.SignUpUser(signUpUserDto.email(), signUpUserDto.password());
         ApiRes<?> res = new ApiRes<>();
-        res.setMessage("user created");
+        res.setMessage("user" + " " + signUpUserDto.email().trim().toLowerCase() + " " + "created");
         return ResponseEntity.status(HttpStatus.OK).body(
                 res);
 
