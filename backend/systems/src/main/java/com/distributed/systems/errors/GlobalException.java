@@ -19,4 +19,16 @@ public class GlobalException {
                         ApplicationErr.UNAUTHENTICATED_USER.name(),
                         HttpStatus.UNAUTHORIZED));
     }
+
+    @ExceptionHandler(UserExistsException.class)
+    public ResponseEntity<?> userExists() {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(
+                new UserResp(ApplicationErr.USER_ALREADY_EXISTS.name(), HttpStatus.CONFLICT));
+    }
+
+    @ExceptionHandler(UserNotFound.class)
+    public ResponseEntity<?> userNotFound() {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+                new UserResp(ApplicationErr.USER_NOT_FOUND.name(), HttpStatus.NOT_FOUND));
+    }
 }
